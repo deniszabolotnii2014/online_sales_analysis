@@ -20,3 +20,10 @@ class ProductManager:
 
     def display_total_value(self) -> None:
         print(f"Valoarea totală a inventarului: {self.total_inventory_value():.2f}")
+
+    def remove_product_by_name(self, name: str) -> bool:
+        for index, product in enumerate(self.products):
+            if product.name.lower() == name.lower():
+                del self.products[index]
+                return True
+        return False
